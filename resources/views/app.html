@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script>
+            const darkMode = matchMedia('(prefers-color-scheme: dark)');
+            const applyDarkMode = () => document.documentElement.classList.toggle('dark', darkMode.matches);
+            darkMode.addEventListener('change', applyDarkMode);
+            applyDarkMode();
+        </script>
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600|instrument-serif:400,400i">
+
+        {{ vite_react_refresh() }}
+        {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
+        {{ inertia_head }}
+    </head>
+    <body class="antialiased">
+        {{ inertia }}
+    </body>
+</html>
